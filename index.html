@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Balaji Medical &amp; Pharmacy | UP FSDA Compliant Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #qr-standee, #qr-standee * { visibility: visible; }
+      #qr-standee {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 420px;
+        height: fit-content;
+        box-shadow: none !important;
+        border: 2px solid #047857 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <!-- Top Compliance Bar -->
+  <div class="bg-brand-900 text-emerald-50 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        UP FSDA Public Disclosure Portal • Circular <span class="font-semibold">FSDA/OC/2026-27/3208</span>
+      </div>
+      <div class="text-emerald-200">
+        Stock Last Updated: <span id="lastUpdatedBadge" class="font-semibold text-white">28 Dec 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+          Rx
+        </div>
+        <div>
+          <h1 id="storeNameHeading" class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+            Shree Balaji Medical &amp; Pharmacy
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Sector 62, Noida, Uttar Pradesh – 201301 • Open 8:00 AM – 11:00 PM
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tel:+919810000000"
+           class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-100 transition">
+          Call Store
+        </a>
+        <a id="whatsappOrderBtn"
+           href="https://wa.me/919810000000?text=Namaste%2C%20I%20would%20like%20to%20check%20medicine%20availability."
+           target="_blank"
+           class="px-4 py-2 rounded-lg bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 shadow-sm transition">
+          WhatsApp Order
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- Demo Banner (Easy to remove when delivering to client) -->
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-900">
+      <span><strong>Demo Template:</strong> Replace store name, licence number, pharmacist photo &amp; weekly stock CSV to go live in 10 minutes.</span>
+      <button onclick="openEditModal()" class="font-semibold underline hover:text-amber-700">Customize Demo</button>
+    </div>
+
+    <!-- Mandatory Compliance Cards: Drug Licence + Registered Pharmacist -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Drug Licence Details -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Drug Licence &amp; Store Details</h2>
+          <span class="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold border border-brand-100">
+            Active &amp; Verified
+          </span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3">
+            <dt class="text-xs font-medium text-slate-500 uppercase tracking-wide">Licence No. (Form 20 / 21)</dt>
+            <dd id="licenceNo" class="mt-1 font-bold text-slate-900">UP-GNO-2026-20-001234<br><span class="text-xs font-semibold text-slate-600">UP-GNO-2026-21-001235</span></dd>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3">
+            <dt class="text-xs font-medium text-slate-500 uppercase tracking-wide">Licence Holder Name</dt>
+            <dd id="holderName" class="mt-1 font-bold text-slate-900">Mr. Rajesh Kumar Verma</dd>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3">
+            <dt class="text-xs font-medium text-slate-500 uppercase tracking-wide">Licence Valid Upto</dt>
+            <dd class="mt-1 font-semibold text-slate-900">31 December 2030</dd>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3">
+            <dt class="text-xs font-medium text-slate-500 uppercase tracking-wide">Licensing Authority</dt>
+            <dd class="mt-1 font-semibold text-slate-900">UP FSDA, Gautam Buddha Nagar</dd>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 sm:col-span-2">
+            <dt class="text-xs font-medium text-slate-500 uppercase tracking-wide">Licensed Premises Address</dt>
+            <dd id="storeAddress" class="mt-1 font-semibold text-slate-900">
+              Shop No. 14, Ground Floor, Block B Market, Sector 62, Noida, Uttar Pradesh – 201301
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Registered Pharmacist Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Registered Pharmacist On Duty</h2>
+            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-100">
+              UPPC Registered
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+            <div class="w-24 h-28 rounded-xl bg-slate-100 border border-slate-300 overflow-hidden shrink-0 flex flex-col items-center justify-center text-slate-400">
+              <svg class="w-10 h-10 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+              </svg>
+              <span class="text-[10px] font-medium">Photo Placeholder</span>
+            </div>
+
+            <dl class="space-y-2.5 text-sm flex-1">
+              <div>
+                <dt class="text-xs text-slate-500 uppercase tracking-wide font-medium">Pharmacist Name</dt>
+                <dd id="pharmacistName" class="font-bold text-slate-900 text-base">Amit Sharma, B.Pharm</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500 uppercase tracking-wide font-medium">State Registration Number</dt>
+                <dd id="pharmacistReg" class="font-semibold text-slate-900">UPPC/2021/45892</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-slate-500 uppercase tracking-wide font-medium">Duty Timings &amp; Contact</dt>
+                <dd class="font-medium text-slate-700">Mon – Sun • 8:00 AM – 10:00 PM | +91-98100-00000</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-600 flex items-center gap-2">
+          <span class="font-semibold text-rose-700">Prescription Notice:</span>
+          Schedule H, H1 &amp; X medicines are dispensed strictly against a valid doctor's prescription.
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Medicine Stock & Transparency Inventory -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Weekly Medicine Stock &amp; Price List</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Updated every Monday as per UP FSDA public transparency guidelines.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm bg-slate-100 px-3 py-2 rounded-lg cursor-pointer select-none">
+            <input id="hospitalToggle" type="checkbox" class="rounded text-brand-600 focus:ring-brand-600" onchange="renderTable()" />
+            <span class="font-medium text-slate-700">Hospital Pharmacy View (PTR / PTC)</span>
+          </label>
+          <button onclick="openAddStockModal()"
+                  class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition">
+            + Add / Update Stock
+          </button>
+          <label class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-50 cursor-pointer transition">
+            Upload CSV
+            <input type="file" accept=".csv" class="hidden" onchange="handleCSVUpload(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Search + Category Filters -->
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-3">
+        <input id="searchInput" type="text" oninput="renderTable()"
+               placeholder="Search medicine name, generic salt, or manufacturer..."
+               class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600" />
+        <select id="categoryFilter" onchange="renderTable()"
+                class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+          <option value="All">All Categories</option>
+          <option value="Tablets">Tablets</option>
+          <option value="Syrups">Syrups</option>
+          <option value="Diabetes / BP">Diabetes / BP</option>
+          <option value="OTC">OTC &amp; First Aid</option>
+          <option value="Surgical">Surgical</option>
+        </select>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead id="tableHead" class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider"></thead>
+          <tbody id="tableBody" class="divide-y divide-slate-200 text-sm"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="hidden p-8 text-center text-sm text-slate-500">
+        No matching medicines found. Try a different search or upload a CSV.
+      </div>
+    </section>
+
+    <!-- Billing Counter QR Standee Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-center">
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Mandatory Billing Counter QR Code</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Per UP FSDA directive, every retail and hospital-attached pharmacy must display its public website URL or a scannable QR code at the cash/billing counter. Customers and drug inspectors can scan it to verify your licence, registered pharmacist photo, and weekly stock list instantly.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button onclick="window.print()"
+                  class="px-4 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition">
+            Print Counter QR Standee
+          </button>
+          <button onclick="copyPortalUrl()"
+                  class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-800 text-sm font-semibold hover:bg-slate-100 transition">
+            Copy Website Link
+          </button>
+        </div>
+        <p id="copyNotice" class="text-xs text-brand-700 font-medium hidden">Portal URL copied!</p>
+      </div>
+
+      <!-- Printable Standee Card -->
+      <div id="qr-standee" class="lg:col-span-2 bg-white rounded-2xl border-2 border-brand-700 p-6 shadow-md text-center">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-700">UP FSDA Verified Pharmacy</div>
+        <h3 id="standeeName" class="text-lg font-extrabold text-slate-900 mt-1">Shree Balaji Medical &amp; Pharmacy</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Scan to verify Drug Licence, Pharmacist &amp; Weekly Stock</p>
+        <div class="my-4 inline-block p-3 bg-white rounded-xl border border-slate-200">
+          <img id="qrImage"
+               src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://ayushman1729.vercel.app"
+               alt="Pharmacy Verification QR Code"
+               class="w-40 h-40 mx-auto" />
+        </div>
+        <div class="text-xs text-slate-700 font-medium">
+          Licence: <span id="standeeLicence" class="font-bold">UP-GNO-2026-20-001234</span>
+        </div>
+        <div class="text-[11px] text-slate-400 mt-1 no-print">Circular FSDA/OC/2026-27/3208</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 mt-12 py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <div class="font-bold text-white text-base">Adverse Drug Reaction &amp; Helpline</div>
+        <p class="text-slate-400 mt-1">PvPI Toll-Free Helpline: <span class="text-white font-semibold">1800-180-3024</span> • UP FSDA Helpline: <span class="text-white font-semibold">1800-180-5533</span></p>
+      </div>
+      <div class="sm:text-right text-slate-400">
+        <div>Built for UP FSDA Compliance (Effective 1 Nov 2026)</div>
+        <div class="mt-1">Demo powered by <a href="https://ayushman1729.vercel.app" target="_blank" class="text-emerald-400 underline">Ayushman Singh Web Solutions</a> • +91-6393663934</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Add Medicine -->
+  <div id="stockModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Add Medicine to Weekly Stock</h3>
+      <form onsubmit="addMedicine(event)" class="space-y-3 text-sm">
+        <input id="mBrand" required placeholder="Brand Name (e.g. Dolo 650)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="mGeneric" required placeholder="Generic Salt (e.g. Paracetamol 650mg)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="mMfg" required placeholder="Manufacturer (e.g. Micro Labs)" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="mCat" class="px-3 py-2 border border-slate-300 rounded-lg">
+            <option>Tablets</option><option>Syrups</option><option>Diabetes / BP</option><option>OTC</option><option>Surgical</option>
+          </select>
+          <select id="mStatus" class="px-3 py-2 border border-slate-300 rounded-lg">
+            <option>In Stock</option><option>Low Stock</option><option>Out of Stock</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="mPtr" type="number" step="0.01" placeholder="PTR (₹)" required class="px-3 py-2 border border-slate-300 rounded-lg" />
+          <input id="mPtc" type="number" step="0.01" placeholder="PTC (₹)" required class="px-3 py-2 border border-slate-300 rounded-lg" />
+          <input id="mMrp" type="number" step="0.01" placeholder="MRP (₹)" required class="px-3 py-2 border border-slate-300 rounded-lg" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModals()" class="px-4 py-2 rounded-lg border border-slate-300">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Customize Demo Store -->
+  <div id="editModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Customize Store Preview</h3>
+      <form onsubmit="saveStoreInfo(event)" class="space-y-3 text-sm">
+        <input id="eName" placeholder="Pharmacy Name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="eLicence" placeholder="Drug Licence No." required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="eHolder" placeholder="Licence Holder Name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="ePharm" placeholder="Pharmacist Name & Degree" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="eReg" placeholder="UPPC Registration No." required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <input id="eAddr" placeholder="Shop Address" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModals()" class="px-4 py-2 rounded-lg border border-slate-300">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand-600 text-white font-semibold">Update Demo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const inventory = [
+      { brand: 'Dolo 650 Tablet', generic: 'Paracetamol 650mg', mfg: 'Micro Labs Ltd', cat: 'Tablets', ptr: 24.50, ptc: 30.00, mrp: 34.00, status: 'In Stock' },
+      { brand: 'Pan-D Capsule', generic: 'Pantoprazole + Domperidone', mfg: 'Alkem Laboratories', cat: 'Tablets', ptr: 145.00, ptc: 185.00, mrp: 205.00, status: 'In Stock' },
+      { brand: 'Augmentin 625 Duo', generic: 'Amoxycillin + Clavulanic Acid', mfg: 'GSK Pharma', cat: 'Tablets', ptr: 162.00, ptc: 196.00, mrp: 223.00, status: 'In Stock' },
+      { brand: 'Glycomet-GP 1', generic: 'Glimepiride + Metformin', mfg: 'USV Pvt Ltd', cat: 'Diabetes / BP', ptr: 92.00, ptc: 118.00, mrp: 132.00, status: 'In Stock' },
+      { brand: 'Telma 40 Tablet', generic: 'Telmisartan 40mg', mfg: 'Glenmark Pharma', cat: 'Diabetes / BP', ptr: 170.00, ptc: 215.00, mrp: 238.00, status: 'In Stock' },
+      { brand: 'Benadryl Syrup 100ml', generic: 'Diphenhydramine HCl', mfg: 'Johnson & Johnson', cat: 'Syrups', ptr: 108.00, ptc: 132.00, mrp: 145.00, status: 'Low Stock' },
+      { brand: 'ORS Electral Powder', generic: 'WHO Oral Rehydration Salts', mfg: 'FDC Ltd', cat: 'OTC', ptr: 16.50, ptc: 21.00, mrp: 23.00, status: 'In Stock' },
+      { brand: 'Betadine Ointment 20g', generic: 'Povidone Iodine 5%', mfg: 'Win-Medicare', cat: 'OTC', ptr: 95.00, ptc: 118.00, mrp: 129.00, status: 'In Stock' },
+      { brand: 'Sterile Surgical Gloves', generic: 'Latex Powdered (Pair)', mfg: 'SafeCare Med', cat: 'Surgical', ptr: 28.00, ptc: 40.00, mrp: 50.00, status: 'In Stock' }
+    ];
+
+    function badgeClass(status) {
+      if (status === 'In Stock') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (status === 'Low Stock') return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-rose-50 text-rose-700 border-rose-200';
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const hospital = document.getElementById('hospitalToggle').checked;
+
+      const head = document.getElementById('tableHead');
+      head.innerHTML = hospital
+        ? `<tr>
+            <th class="px-4 py-3">Brand / Medicine</th>
+            <th class="px-4 py-3">Generic Salt</th>
+            <th class="px-4 py-3">Manufacturer</th>
+            <th class="px-4 py-3 text-right">PTR (₹)</th>
+            <th class="px-4 py-3 text-right">PTC (₹)</th>
+            <th class="px-4 py-3 text-right">MRP (₹)</th>
+            <th class="px-4 py-3 text-center">Status</th>
+          </tr>`
+        : `<tr>
+            <th class="px-4 py-3">Medicine Name</th>
+            <th class="px-4 py-3">Generic / Salt</th>
+            <th class="px-4 py-3">Category</th>
+            <th class="px-4 py-3 text-right">MRP (₹)</th>
+            <th class="px-4 py-3 text-center">Status</th>
+          </tr>`;
+
+      const filtered = inventory.filter(i => {
+        const matchesCat = cat === 'All' || i.cat === cat;
+        const matchesQ = `${i.brand} ${i.generic} ${i.mfg}`.toLowerCase().includes(q);
+        return matchesCat && matchesQ;
+      });
+
+      const body = document.getElementById('tableBody');
+      const empty = document.getElementById('emptyState');
+
+      if (!filtered.length) {
+        body.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      body.innerHTML = filtered.map(i => hospital
+        ? `<tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-semibold text-slate-900">${i.brand}</td>
+            <td class="px-4 py-3 text-slate-600">${i.generic}</td>
+            <td class="px-4 py-3 text-slate-600">${i.mfg}</td>
+            <td class="px-4 py-3 text-right font-medium text-slate-700">₹${i.ptr.toFixed(2)}</td>
+            <td class="px-4 py-3 text-right font-bold text-brand-700">₹${i.ptc.toFixed(2)}</td>
+            <td class="px-4 py-3 text-right text-slate-500">₹${i.mrp.toFixed(2)}</td>
+            <td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass(i.status)}">${i.status}</span></td>
+          </tr>`
+        : `<tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-semibold text-slate-900">${i.brand}</td>
+            <td class="px-4 py-3 text-slate-600">${i.generic}</td>
+            <td class="px-4 py-3 text-slate-600">${i.cat}</td>
+            <td class="px-4 py-3 text-right font-semibold text-slate-900">₹${i.mrp.toFixed(2)}</td>
+            <td class="px-4 py-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass(i.status)}">${i.status}</span></td>
+          </tr>`
+      ).join('');
+    }
+
+    function openAddStockModal() { document.getElementById('stockModal').classList.remove('hidden'); }
+    function openEditModal() {
+      document.getElementById('eName').value = document.getElementById('storeNameHeading').textContent.trim();
+      document.getElementById('eLicence').value = 'UP-GNO-2026-20-001234';
+      document.getElementById('eHolder').value = document.getElementById('holderName').textContent.trim();
+      document.getElementById('ePharm').value = document.getElementById('pharmacistName').textContent.trim();
+      document.getElementById('eReg').value = document.getElementById('pharmacistReg').textContent.trim();
+      document.getElementById('eAddr').value = document.getElementById('storeAddress').textContent.trim();
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+    function closeModals() {
+      document.getElementById('stockModal').classList.add('hidden');
+      document.getElementById('editModal').classList.add('hidden');
+    }
+
+    function addMedicine(e) {
+      e.preventDefault();
+      inventory.unshift({
+        brand: document.getElementById('mBrand').value.trim(),
+        generic: document.getElementById('mGeneric').value.trim(),
+        mfg: document.getElementById('mMfg').value.trim(),
+        cat: document.getElementById('mCat').value,
+        ptr: parseFloat(document.getElementById('mPtr').value),
+        ptc: parseFloat(document.getElementById('mPtc').value),
+        mrp: parseFloat(document.getElementById('mMrp').value),
+        status: document.getElementById('mStatus').value
+      });
+      updateTimestamp();
+      closeModals();
+      e.target.reset();
+      renderTable();
+    }
+
+    function saveStoreInfo(e) {
+      e.preventDefault();
+      const name = document.getElementById('eName').value.trim();
+      const lic = document.getElementById('eLicence').value.trim();
+      document.getElementById('storeNameHeading').textContent = name;
+      document.getElementById('standeeName').textContent = name;
+      document.getElementById('licenceNo').textContent = lic;
+      document.getElementById('standeeLicence').textContent = lic;
+      document.getElementById('holderName').textContent = document.getElementById('eHolder').value.trim();
+      document.getElementById('pharmacistName').textContent = document.getElementById('ePharm').value.trim();
+      document.getElementById('pharmacistReg').textContent = document.getElementById('eReg').value.trim();
+      document.getElementById('storeAddress').textContent = document.getElementById('eAddr').value.trim();
+      closeModals();
+    }
+
+    function handleCSVUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const lines = e.target.result.split(/\r?\n/).filter(Boolean);
+        lines.slice(1).forEach(line => {
+          const cols = line.split(',').map(s => s.trim());
+          if (cols.length >= 7) {
+            inventory.unshift({
+              brand: cols[0], generic: cols[1], mfg: cols[2], cat: cols[3] || 'Tablets',
+              ptr: parseFloat(cols[4]) || 0, ptc: parseFloat(cols[5]) || 0, mrp: parseFloat(cols[6]) || 0,
+              status: cols[7] || 'In Stock'
+            });
+          }
+        });
+        updateTimestamp();
+        renderTable();
+      };
+      reader.readAsText(file);
+    }
+
+    function updateTimestamp() {
+      const d = new Date();
+      document.getElementById('lastUpdatedBadge').textContent = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function copyPortalUrl() {
+      navigator.clipboard.writeText(window.location.href);
+      const n = document.getElementById('copyNotice');
+      n.classList.remove('hidden');
+      setTimeout(() => n.classList.add('hidden'), 2500);
+    }
+
+    // Point QR code to current deployed URL automatically
+    const qrUrl = window.location.href.startsWith('http') ? window.location.href : 'https://ayushman1729.vercel.app';
+    document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrUrl)}`;
+
+    renderTable();
+  </script>
+</body>
+</html>
